@@ -1,0 +1,25 @@
+name: Compiler Multi IA
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  compiler:
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [windows-latest, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.systeme }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-compilation.txt
+      - run: python compiler.py
+      - run: tar -czf MultiIA-${{ matrix.systeme }}.tar.gz -C dist .
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MultiIA-${{ matrix.systeme }}
+          path: MultiIA-${{ matrix.systeme }}.tar.gz
