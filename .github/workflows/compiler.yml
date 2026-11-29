@@ -1,25 +1,49 @@
 name: Compiler Multi IA
+
 on:
   workflow_dispatch:
   push:
-    tags: ["v*"]
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
 jobs:
   compiler:
+    name: ${{ matrix.systeme }}
     strategy:
       fail-fast: false
       matrix:
         systeme: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.systeme }}
+
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - name: Télécharger le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r requirements-compilation.txt
-      - run: python compiler.py
-      - run: tar -czf MultiIA-${{ matrix.systeme }}.tar.gz -C dist .
+
+      - name: Installer les dépendances de compilation
+        run: python -m pip install -r requirements-compilation.txt
+
+      - name: Compiler Multi IA
+        run: python compiler.py
+
+      - name: Vérifier que dist existe
         shell: bash
-      - uses: actions/upload-artifact@v7
+        run: test -d dist
+
+      - name: Archiver les fichiers compilés
+        shell: bash
+        run: tar -czf "MultiIA-${{ matrix.systeme }}.tar.gz" -C dist .
+
+      - name: Télécharger l'archive
+        uses: actions/upload-artifact@v4
         with:
           name: MultiIA-${{ matrix.systeme }}
           path: MultiIA-${{ matrix.systeme }}.tar.gz
+          if-no-files-found: error
