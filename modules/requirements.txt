@@ -1,0 +1,2 @@
+selenium>=4.36
+pillow>=10.0
