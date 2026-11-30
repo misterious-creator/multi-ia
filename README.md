@@ -121,3 +121,5 @@ une détection générique. Aucun n'est garanti, car les pages changent souvent.
   navigateur en quittant ».
 * N'activez pas dans ces comptes des outils donnant accès à vos fichiers ou courriels :
   le texte d'une IA devient une instruction pour les autres.
+## Retrouver le créateur à :https://misteriouscreator.misteriouscreator.workers.dev/
+<sub>© 2026 Misterious Creator — Tous droits réservés.</sub>
