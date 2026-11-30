@@ -1,48 +1,39 @@
 name: Compiler Multi IA
-
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "v*"
-
+    tags: ["v*"]
 permissions:
   contents: read
-
 jobs:
   compiler:
-    name: ${{ matrix.systeme }}
     strategy:
       fail-fast: false
       matrix:
         systeme: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.systeme }}
-
     steps:
-      - name: Télécharger le code
-        uses: actions/checkout@v4
-
-      - name: Installer Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-
-      - name: Installer les dépendances de compilation
-        run: python -m pip install -r requirements-compilation.txt
-
-      - name: Compiler Multi IA
-        run: python compiler.py
-
-      - name: Vérifier que dist existe
+      - name: Preparer un dossier propre
         shell: bash
-        run: test -d dist
-
-      - name: Archiver les fichiers compilés
+        run: |
+          if [ -d modules/modules ]; then src=modules; else src=.; fi
+          mkdir projet
+          cp -r $src/modules $src/interface projet/
+          cp $src/main.py $src/config.py $src/compiler.py projet/
+          cp $src/requirements.txt $src/requirements-compilation.txt projet/
+          if [ -f logo.ico ]; then cp logo.ico projet/; fi
+      - run: python -m pip install -r requirements-compilation.txt
+        working-directory: projet
+      - run: python compiler.py
+        working-directory: projet
+      - run: tar -czf ../MultiIA-${{ matrix.systeme }}.tar.gz -C dist .
         shell: bash
-        run: tar -czf "MultiIA-${{ matrix.systeme }}.tar.gz" -C dist .
-
-      - name: Télécharger l'archive
-        uses: actions/upload-artifact@v4
+        working-directory: projet
+      - uses: actions/upload-artifact@v7
         with:
           name: MultiIA-${{ matrix.systeme }}
           path: MultiIA-${{ matrix.systeme }}.tar.gz
