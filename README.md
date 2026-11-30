@@ -121,5 +121,15 @@ une détection générique. Aucun n'est garanti, car les pages changent souvent.
   navigateur en quittant ».
 * N'activez pas dans ces comptes des outils donnant accès à vos fichiers ou courriels :
   le texte d'une IA devient une instruction pour les autres.
+
+  ## Utilisation commerciale
+
+Ce projet est distribué sous la licence PolyForm Noncommercial 1.0.0.
+Toute utilisation commerciale de ce logiciel, de son code source ou de ses dérivés est interdite sans autorisation écrite préalable de l'auteur.
+Les personnes ou organisations souhaitant utiliser ce projet à des fins commerciales doivent obtenir une licence commerciale distincte après négociation avec l'auteur.
+Les demandes de licence commerciale doivent être adressées via les coordonnées de contact disponibles sur :
+https://misteriouscreator.misteriouscreator.workers.dev/
+
+Aucun droit d'utilisation commerciale n'est accordé tant qu'un accord écrit n'a pas été conclu avec l'auteur.
 ## Retrouver le créateur à :https://misteriouscreator.misteriouscreator.workers.dev/
 <sub>© 2026 Misterious Creator — Tous droits réservés.</sub>
