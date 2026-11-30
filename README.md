@@ -131,5 +131,5 @@ Les demandes de licence commerciale doivent être adressées via les coordonnée
 https://misteriouscreator.misteriouscreator.workers.dev/
 
 Aucun droit d'utilisation commerciale n'est accordé tant qu'un accord écrit n'a pas été conclu avec l'auteur.
-## Retrouver le créateur à :https://misteriouscreator.misteriouscreator.workers.dev/
+
 <sub>© 2026 Misterious Creator — Tous droits réservés.</sub>
